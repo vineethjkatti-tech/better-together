@@ -4,6 +4,8 @@
 # Exported builds
 /build/
 /exports/
+# Editor plugin: personal time-tracking, not part of the game
+/addons/godot_super-wakatime/
 # Editor/OS junk
 *.tmp
 .DS_Store
