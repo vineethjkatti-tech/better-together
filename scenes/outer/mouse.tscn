@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://6wpq3bswdu21"]
+
+[ext_resource type="Script" uid="uid://cuvyeftnxptgu" path="res://scripts/mouse.gd" id="1_p7vyr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ceft"]
+size = Vector2(28, 32)
+
+[node name="mouse" type="CharacterBody2D" unique_id=814408637]
+script = ExtResource("1_p7vyr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1490685335]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=750003774]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_7ceft")

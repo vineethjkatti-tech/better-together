@@ -1,0 +1,39 @@
+extends Area2D
+
+# change to 2 for second mouse so no need for another script
+@export var action_name: String = "p1_left"
+@export var pad_color: Color = Color("#E64B35") # Red for P1, Blue (#2F7FE0) for P2
+
+@onready var visual: ColorRect = $ColorRect
+@onready var solid_body: StaticBody2D = $StaticBody2D
+
+var bodies_on_pad: int = 0
+var base_visual_y: float = 0.0
+var base_body_y: float = 0.0
+
+func _ready() -> void:
+	visual.color = pad_color
+	base_visual_y = visual.position.y
+	base_body_y = solid_body.position.y
+	
+	# area2d's built in signals
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+
+func _on_body_entered(body: Node2D) -> void:
+	# only trigger if mouse steps
+	if body is CharacterBody2D:
+		bodies_on_pad += 1
+		if bodies_on_pad == 1:
+			Input.action_press(action_name)
+			visual.position.y = base_visual_y + 6.0 # Sink down visually
+			solid_body.position.y = base_body_y + 6.0
+
+func _on_body_exited(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		bodies_on_pad = max(0, bodies_on_pad - 1)
+		if bodies_on_pad == 0:
+			Input.action_release(action_name)
+			visual.position.y = base_visual_y # Pop back up
+			solid_body.position.y = base_body_y
+			

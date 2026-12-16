@@ -1,3 +1,84 @@
 [gd_scene format=3 uid="uid://b5l778erjw6tx"]
 
+[ext_resource type="Script" uid="uid://c7j0xi374mp8n" path="res://scripts/main.gd" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://blhmr3aoa28mv" path="res://art/radio.png" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://6wpq3bswdu21" path="res://scenes/outer/mouse.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bgkkopaysqbo7" path="res://scenes/outer/pad.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cmidu05w20pu" path="res://scenes/outer/pressure_plate.tscn" id="5_lquwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
+size = Vector2(640, 20)
+
 [node name="main" type="Node2D" unique_id=885359053]
+script = ExtResource("1_1bvp3")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=340345782]
+texture = ExtResource("1_h2yge")
+centered = false
+
+[node name="ScreenViewport" type="Control" parent="." unique_id=1961422537]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 136.0
+offset_top = 60.0
+offset_right = 506.0
+offset_bottom = 260.0
+
+[node name="ScreenBG" type="ColorRect" parent="ScreenViewport" unique_id=530323426]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11764706, 0.08235294, 0.07058824, 1)
+
+[node name="GameSlot" type="Control" parent="ScreenViewport" unique_id=1181294412]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="mouse1" parent="." unique_id=814408637 instance=ExtResource("1_ig7tw")]
+position = Vector2(100, 0)
+
+[node name="mouse2" parent="." unique_id=111179312 instance=ExtResource("1_ig7tw")]
+position = Vector2(540, 0)
+player_id = 2
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2096257420]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=206753946]
+position = Vector2(320, 360)
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="pad1" parent="." unique_id=1654746049 instance=ExtResource("2_0xm2m")]
+position = Vector2(52, 325)
+
+[node name="pad2" parent="." unique_id=1438897350 instance=ExtResource("2_0xm2m")]
+position = Vector2(116, 325)
+action_name = "p1_right"
+
+[node name="pad3" parent="." unique_id=681982806 instance=ExtResource("2_0xm2m")]
+position = Vector2(184, 325)
+action_name = "p1_action"
+
+[node name="pad4" parent="." unique_id=1473463142 instance=ExtResource("2_0xm2m")]
+position = Vector2(456, 325)
+action_name = "p2_left"
+pad_color = Color(0, 1, 0.20784314, 1)
+
+[node name="pad5" parent="." unique_id=1197286032 instance=ExtResource("2_0xm2m")]
+position = Vector2(524, 325)
+action_name = "p2_right"
+
+[node name="pad6" parent="." unique_id=490601292 instance=ExtResource("2_0xm2m")]
+position = Vector2(588, 325)
+action_name = "p2_action"
+pad_color = Color(0, 1, 0.20784314, 1)
+
+[node name="PressurePlate" parent="." unique_id=1015447257 instance=ExtResource("5_lquwl")]
+position = Vector2(320, 318)
