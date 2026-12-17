@@ -3,8 +3,9 @@ extends Area2D
 # change to 2 for second mouse so no need for another script
 @export var action_name: String = "p1_left"
 @export var pad_color: Color = Color("#E64B35") # Red for P1, Blue (#2F7FE0) for P2
+@export var button_texture: Texture2D
 
-@onready var visual: Sprite2D = $ColorRect
+@onready var visual: Sprite2D = $ButtonSprite
 @onready var solid_body: StaticBody2D = $StaticBody2D
 
 var bodies_on_pad: int = 0
@@ -19,6 +20,9 @@ func _ready() -> void:
 	# area2d's built in signals
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	
+	# setting dynamic button texture for ease
+	visual.texture = button_texture
 
 func _on_body_entered(body: Node2D) -> void:
 	# only trigger if mouse steps

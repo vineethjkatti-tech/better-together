@@ -16,7 +16,7 @@ script = ExtResource("1_utli6")
 position = Vector2(0, -22)
 shape = SubResource("RectangleShape2D_t6t0n")
 
-[node name="ColorRect" type="Sprite2D" parent="." unique_id=58970776]
+[node name="ButtonSprite" type="Sprite2D" parent="." unique_id=58970776]
 position = Vector2(0, -17)
 texture = ExtResource("2_ljkbd")
 

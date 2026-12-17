@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ben8j5boeo5px"
-path="res://.godot/imported/mice to meet you!.png-ac05d71cf30c750d9c5198a8beab5a0c.ctex"
+uid="uid://blhmr3aoa28mv"
+path="res://.godot/imported/radio.png-c73f857001cedce4885579221b95ecae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/mice to meet you!.png"
-dest_files=["res://.godot/imported/mice to meet you!.png-ac05d71cf30c750d9c5198a8beab5a0c.ctex"]
+source_file="res://art/bg/radio.png"
+dest_files=["res://.godot/imported/radio.png-c73f857001cedce4885579221b95ecae.ctex"]
 
 [params]
 

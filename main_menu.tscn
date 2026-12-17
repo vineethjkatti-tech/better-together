@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bl3fso1vs4dc6" path="res://main_menu.gd" id="1_fu7sn"]
 [ext_resource type="FontFile" uid="uid://r55y1xuwfkce" path="res://Makebonk-lxmGe.ttf" id="2_fu7sn"]
-[ext_resource type="Texture2D" uid="uid://bndtgvof2qwsy" path="res://art/bg.png" id="2_jix8l"]
+[ext_resource type="Texture2D" uid="uid://bndtgvof2qwsy" path="res://art/bg/bg.png" id="2_jix8l"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7vrkn"]
 
