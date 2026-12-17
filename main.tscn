@@ -4,7 +4,16 @@
 [ext_resource type="Texture2D" uid="uid://blhmr3aoa28mv" path="res://art/bg/radio.png" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://6wpq3bswdu21" path="res://scenes/outer/mouse.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://bgkkopaysqbo7" path="res://scenes/outer/pad.tscn" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://ckounmpeq3s77" path="res://art/buttons/buttonRight.png" id="5_4c57u"]
+[ext_resource type="Texture2D" uid="uid://dp55ntcjonfch" path="res://art/buttons/buttonRight-B.png" id="5_7mycd"]
 [ext_resource type="PackedScene" uid="uid://cmidu05w20pu" path="res://scenes/outer/pressure_plate.tscn" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://d0qfrthkexelw" path="res://art/buttons/buttonLeft.png" id="5_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://dbrdcraltx8ci" path="res://art/buttons/buttonN.png" id="6_efxa6"]
+[ext_resource type="Texture2D" uid="uid://mgcey3t3njhi" path="res://art/buttons/buttonLeft-B.png" id="7_dg77c"]
+[ext_resource type="Texture2D" uid="uid://b0sjf3gl8hcu7" path="res://art/buttons/buttonN-B.png" id="9_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://ofwb7n8wkec1" path="res://art/buttons/leftbuttonBoard.png" id="11_dg77c"]
+[ext_resource type="Texture2D" uid="uid://bsej3w80rvmmy" path="res://art/buttons/rightButtonBoard.png" id="12_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://cswoelki2f47g" path="res://art/buttons/button-Main-board.png" id="14_w48qg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
 size = Vector2(640, 20)
@@ -52,33 +61,51 @@ player_id = 2
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2096257420]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=206753946]
-position = Vector2(320, 360)
+position = Vector2(319, 333)
 shape = SubResource("RectangleShape2D_ig7tw")
 
 [node name="pad1" parent="." unique_id=1654746049 instance=ExtResource("2_0xm2m")]
-position = Vector2(53, 323)
+position = Vector2(85, 304)
+button_texture = ExtResource("5_ycdy4")
 
 [node name="pad2" parent="." unique_id=1438897350 instance=ExtResource("2_0xm2m")]
-position = Vector2(116, 325)
+position = Vector2(126, 304)
 action_name = "p1_right"
+button_texture = ExtResource("5_4c57u")
 
 [node name="pad3" parent="." unique_id=681982806 instance=ExtResource("2_0xm2m")]
-position = Vector2(184, 325)
+position = Vector2(170, 304)
 action_name = "p1_action"
+button_texture = ExtResource("6_efxa6")
 
 [node name="pad4" parent="." unique_id=1473463142 instance=ExtResource("2_0xm2m")]
-position = Vector2(456, 325)
+position = Vector2(447, 303)
 action_name = "p2_left"
 pad_color = Color(0, 1, 0.20784314, 1)
+button_texture = ExtResource("7_dg77c")
 
 [node name="pad5" parent="." unique_id=1197286032 instance=ExtResource("2_0xm2m")]
-position = Vector2(524, 325)
+position = Vector2(493, 302)
 action_name = "p2_right"
+button_texture = ExtResource("5_7mycd")
 
 [node name="pad6" parent="." unique_id=490601292 instance=ExtResource("2_0xm2m")]
-position = Vector2(588, 325)
+position = Vector2(534, 302)
 action_name = "p2_action"
 pad_color = Color(0, 1, 0.20784314, 1)
+button_texture = ExtResource("9_ycdy4")
 
 [node name="PressurePlate" parent="." unique_id=1015447257 instance=ExtResource("5_lquwl")]
-position = Vector2(320, 318)
+position = Vector2(319, 306)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=485481049]
+position = Vector2(122, 307)
+texture = ExtResource("11_dg77c")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=396831232]
+position = Vector2(500, 305)
+texture = ExtResource("12_ycdy4")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1213207993]
+position = Vector2(320, 312)
+texture = ExtResource("14_w48qg")

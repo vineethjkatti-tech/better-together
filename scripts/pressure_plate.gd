@@ -2,7 +2,7 @@ extends Area2D
 
 signal activated
 
-@onready var visual: ColorRect = $ColorRect
+@onready var visual: Sprite2D = $ColorRect
 @onready var solid_body: StaticBody2D = $StaticBody2D
 
 var mice_on_plate: int = 0

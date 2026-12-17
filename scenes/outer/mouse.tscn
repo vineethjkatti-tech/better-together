@@ -6,6 +6,7 @@
 size = Vector2(28, 32)
 
 [node name="mouse" type="CharacterBody2D" unique_id=814408637]
+z_index = 3
 script = ExtResource("1_p7vyr")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1490685335]

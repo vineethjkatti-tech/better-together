@@ -1,28 +1,27 @@
 [gd_scene format=3 uid="uid://cmidu05w20pu"]
 
 [ext_resource type="Script" uid="uid://c5xmej8ql5alw" path="res://scripts/pressure_plate.gd" id="1_uvvkt"]
+[ext_resource type="Texture2D" uid="uid://1jjhpikyen5m" path="res://art/buttons/button-Main.png" id="2_rmy70"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8463p"]
-size = Vector2(116, 12)
+size = Vector2(117, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uvvkt"]
-size = Vector2(120, 14)
+size = Vector2(124, 15)
 
 [node name="PressurePlate" type="Area2D" unique_id=1015447257]
 script = ExtResource("1_uvvkt")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1006319636]
-offset_left = -60.0
-offset_top = -18.0
-offset_right = 60.0
-color = Color(1, 0.7882353, 0.3019608, 1)
+[node name="ColorRect" type="Sprite2D" parent="." unique_id=497529682]
+position = Vector2(1, -12)
+texture = ExtResource("2_rmy70")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1422958215]
-position = Vector2(0, -16)
+position = Vector2(0.5, -17)
 shape = SubResource("RectangleShape2D_8463p")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=182337767]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=515008421]
-position = Vector2(0, -7)
+position = Vector2(1, -6.5)
 shape = SubResource("RectangleShape2D_uvvkt")
