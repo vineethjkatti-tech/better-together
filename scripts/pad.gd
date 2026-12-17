@@ -4,7 +4,7 @@ extends Area2D
 @export var action_name: String = "p1_left"
 @export var pad_color: Color = Color("#E64B35") # Red for P1, Blue (#2F7FE0) for P2
 
-@onready var visual: ColorRect = $ColorRect
+@onready var visual: Sprite2D = $ColorRect
 @onready var solid_body: StaticBody2D = $StaticBody2D
 
 var bodies_on_pad: int = 0
@@ -12,7 +12,7 @@ var base_visual_y: float = 0.0
 var base_body_y: float = 0.0
 
 func _ready() -> void:
-	visual.color = pad_color
+	
 	base_visual_y = visual.position.y
 	base_body_y = solid_body.position.y
 	

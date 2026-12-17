@@ -56,7 +56,7 @@ position = Vector2(320, 360)
 shape = SubResource("RectangleShape2D_ig7tw")
 
 [node name="pad1" parent="." unique_id=1654746049 instance=ExtResource("2_0xm2m")]
-position = Vector2(52, 325)
+position = Vector2(53, 323)
 
 [node name="pad2" parent="." unique_id=1438897350 instance=ExtResource("2_0xm2m")]
 position = Vector2(116, 325)

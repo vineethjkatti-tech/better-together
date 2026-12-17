@@ -1,24 +1,24 @@
 [gd_scene format=3 uid="uid://bgkkopaysqbo7"]
 
 [ext_resource type="Script" uid="uid://cpoh1od3tso8p" path="res://scripts/pad.gd" id="1_utli6"]
+[ext_resource type="Texture2D" uid="uid://d0qfrthkexelw" path="res://art/buttons/buttonLeft.png" id="2_ljkbd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t6t0n"]
-size = Vector2(50, 12)
+size = Vector2(30, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_utli6"]
-size = Vector2(52, 16)
+size = Vector2(30, 16)
 
 [node name="Pad" type="Area2D" unique_id=1654746049]
 script = ExtResource("1_utli6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=101969479]
-position = Vector2(0, -18)
+position = Vector2(0, -22)
 shape = SubResource("RectangleShape2D_t6t0n")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=207102637]
-offset_left = -28.0
-offset_top = -22.0
-offset_right = 28.0
+[node name="ColorRect" type="Sprite2D" parent="." unique_id=58970776]
+position = Vector2(0, -17)
+texture = ExtResource("2_ljkbd")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1202085024]
 
