@@ -16,6 +16,7 @@ func _ready() -> void:
 	show_status("BOTH MICE ON CENTER PLATE\nTO POWER ON RADIO!")
 	pressure_plate.activated.connect(_on_radio_powered_on)
 
+	print("POWERED ON")
 func _on_radio_powered_on() -> void:
 	clear_status()
 	load_minigame(current_index)

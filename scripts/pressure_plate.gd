@@ -19,11 +19,14 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
 		mice_on_plate += 1
-		# sink slightly when one mouse stands and sink fully when 2 stand
+		print("mice on plate: ", mice_on_plate)
 		var sink: float = 3.0 if mice_on_plate == 1 else 6.0
 		visual.position.y = base_visual_y + sink
 		solid_body.position.y = base_body_y + sink
-	
+		if mice_on_plate >= 2 and not is_triggered:
+			is_triggered = true
+			activated.emit()
+
 func _on_body_exited(body: Node2D) -> void:
 	if body is CharacterBody2D:
 		mice_on_plate = max(0, mice_on_plate - 1)
@@ -32,3 +35,4 @@ func _on_body_exited(body: Node2D) -> void:
 			visual.position.y = base_visual_y + sink
 			solid_body.position.y = base_body_y + sink
 		
+			

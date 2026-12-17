@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="better-together"
-run/main_scene="uid://b5l778erjw6tx"
+run/main_scene="uid://drnxw0xcmmbp5"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

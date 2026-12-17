@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://drnxw0xcmmbp5"]
+
+[ext_resource type="Script" uid="uid://bl3fso1vs4dc6" path="res://main_menu.gd" id="1_fu7sn"]
+[ext_resource type="FontFile" uid="uid://r55y1xuwfkce" path="res://Makebonk-lxmGe.ttf" id="2_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://bndtgvof2qwsy" path="res://art/bg.png" id="2_jix8l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7vrkn"]
+
+[node name="MainMenu" type="Control" unique_id=2031227557]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fu7sn")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1211766337]
+texture_filter = 1
+scale = Vector2(0.23529412, 0.23529412)
+texture = ExtResource("2_jix8l")
+centered = false
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=1755143189]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.20392157, 0.07058824, 0.0627451, 0.23137255)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=149909084]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1599907356]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7vrkn")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=702402247]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=233459884]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2102282716]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7099401, 0.8325546, 0.98754555, 1)
+theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_font_sizes/font_size = 86
+text = "> Play"
+flat = true
+
+[node name="QuitButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=737944775]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7099401, 0.8325546, 0.98754555, 1)
+theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_font_sizes/font_size = 86
+text = "> Quit
+"
+flat = true
