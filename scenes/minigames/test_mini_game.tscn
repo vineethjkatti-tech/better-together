@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://m5qdqiw7kwep"]
 
 [ext_resource type="Script" uid="uid://ljv7j46kdtip" path="res://scripts/test_mini_game.gd" id="1_stl25"]
+[ext_resource type="Script" uid="uid://7k56xkodfa3l" path="res://scenes/minigames/paddle.gd" id="2_kgw5r"]
+[ext_resource type="Script" uid="uid://buu7xsxudurh" path="res://scenes/minigames/ball.gd" id="3_dklim"]
 
 [node name="TestMiniGame" type="Control" unique_id=727547918]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 0.0
-offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_stl25")
@@ -18,3 +18,15 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = "> step on p1 to win!"
+
+[node name="p2_right" type="Node2D" parent="." unique_id=865523135]
+script = ExtResource("2_kgw5r")
+
+[node name="p2_left" type="Node2D" parent="." unique_id=1075346537]
+script = ExtResource("2_kgw5r")
+
+[node name="ball" type="Node2D" parent="." unique_id=278324069 node_paths=PackedStringArray("paddle_bottom", "paddle_top", "label")]
+script = ExtResource("3_dklim")
+paddle_bottom = NodePath("../p2_right")
+paddle_top = NodePath("../p2_left")
+label = NodePath("../Label")
