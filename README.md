@@ -201,3 +201,6 @@ notes:
 ## status
 
 playable end to end local co-op, online co-op works over the relay (host authoritative). still a small jam-style project so expect jank, HEAVILY debugged but never fully!!
+
+
+### About 10 - 20 AI was used to debug and to playtest the game on server..
