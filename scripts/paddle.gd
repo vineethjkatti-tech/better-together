@@ -11,5 +11,5 @@ func _process(delta: float) -> void:
 	var dir:=Input.get_axis(left_action,right_action)
 	position.x=clamp(position.x+dir*speed*delta,size.x/2,arena_width-size.x/2)
 	
-func _draw()-> void:
-		draw_rect(Rect2(-size/2,size),color)
+func _draw() -> void:
+	draw_rect(Rect2(-size / 2, size), color)

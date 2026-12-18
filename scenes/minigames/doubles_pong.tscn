@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dyxum3dqssfl0"]
+
+[ext_resource type="Script" uid="uid://bocefarevafdu" path="res://scripts/doubles_pong.gd" id="1_1oqns"]
+[ext_resource type="Script" uid="uid://7k56xkodfa3l" path="res://scripts/paddle.gd" id="1_qyahj"]
+[ext_resource type="Script" uid="uid://buu7xsxudurh" path="res://scripts/ball.gd" id="2_1oqns"]
+
+[node name="DoublesPong" type="Control" unique_id=553203657]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1oqns")
+
+[node name="PaddleBottom" type="Node2D" parent="." unique_id=1294681340]
+position = Vector2(200, 185)
+script = ExtResource("1_qyahj")
+size = Vector2(60, 10)
+arena_width = 370.0
+
+[node name="PaddleTop" type="Node2D" parent="." unique_id=1144276847]
+position = Vector2(200, 15)
+script = ExtResource("1_qyahj")
+left_action = "p2_left"
+right_action = "p2_right"
+size = Vector2(60, 10)
+arena_width = 370.0
+
+[node name="Ball" type="Node2D" parent="." unique_id=1795565067 node_paths=PackedStringArray("paddle_bottom", "paddle_top", "label")]
+script = ExtResource("2_1oqns")
+area = Vector2(370, 200)
+radius = 6.0
+paddle_bottom = NodePath("../PaddleBottom")
+paddle_top = NodePath("../PaddleTop")
+label = NodePath("../StatusLabel")
+
+[node name="StatusLabel" type="Label" parent="." unique_id=1346021089]
+layout_mode = 0
+offset_right = 370.0
+offset_bottom = 30.0
+horizontal_alignment = 1

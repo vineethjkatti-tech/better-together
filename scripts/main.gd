@@ -5,6 +5,7 @@ extends Node2D
 
 var minigame_queue: Array[PackedScene] = [
 	preload("res://scenes/minigames/test_mini_game.tscn"),
+	preload("res://scenes/minigames/doubles_pong.tscn"),
 ]
 
 var current_index: int = 0
@@ -16,7 +17,6 @@ func _ready() -> void:
 	show_status("BOTH MICE ON CENTER PLATE\nTO POWER ON RADIO!")
 	pressure_plate.activated.connect(_on_radio_powered_on)
 
-	print("POWERED ON")
 func _on_radio_powered_on() -> void:
 	clear_status()
 	load_minigame(current_index)
