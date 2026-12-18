@@ -8,7 +8,11 @@ extends Node2D
 @export var color:=Color.WHITE
 
 func _process(delta: float) -> void:
+	if Net.is_guest_online():
+		return
 	var dir:=Input.get_axis(left_action,right_action)
+	if Net.is_host_role() and left_action == "p2_left":
+		dir = Net.remote_axis()
 	position.x=clamp(position.x+dir*speed*delta,size.x/2,arena_width-size.x/2)
 	
 func _draw() -> void:

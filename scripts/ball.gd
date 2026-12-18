@@ -9,6 +9,8 @@ signal game_over(loser: int)
 @export var paddle_top: Node2D
 @export var label: Label
 
+@onready var pong_sfx: AudioStreamPlayer = $"../Pong_SFX"
+
 var velocity: Vector2 = Vector2.ZERO
 var running: bool = true
 
@@ -18,6 +20,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if Net.is_guest_online():
+		return
 	if not running:
 		return
 	# Move in small sub-steps and run ALL checks after each sub-step,
@@ -28,6 +32,7 @@ func _process(delta: float) -> void:
 		position += velocity * step_delta
 		if position.x < radius or position.x > area.x - radius:
 			velocity.x *= -1
+			pong_sfx.play()
 			position.x = clamp(position.x, radius, area.x - radius)
 		_hit(paddle_bottom, -1)
 		_hit(paddle_top, 1)
@@ -48,7 +53,7 @@ func _hit(p: Node2D, dir: int) -> void:
 			and sign(velocity.y) != dir:
 		velocity.y = dir * 90.0
 		velocity.x = clampf(velocity.x + (position.x - p.position.x) * 2.0, -45.0, 45.0)
-
+		pong_sfx.play()
 
 func _end(loser: int) -> void:
 	running = false

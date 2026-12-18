@@ -14,6 +14,7 @@ const GAP_HIEGHT:float = 78.0
 const GOAL_GATES: int = 8
 
 @onready var status_label: Label = $StatusLabel
+@onready var flap_sfx: AudioStreamPlayer = $FlapSFX
 
 # p1 and p2 start side by side in vertical lanes
 var birds: Array[Dictionary] = [
@@ -41,14 +42,23 @@ func _reset_round() -> void:
 	status_label.text = "Gates: 0 / %d	|	Lives: %d" % [GOAL_GATES, Global.lives]
 	queue_redraw()
 	
+func _flap_just(action: String) -> bool:
+	if Net.is_host_role() and action == "p2_action":
+		return Net.remote_just(action)
+	return Input.is_action_just_pressed(action)
+
 func _process(delta: float) -> void:
+	if Net.is_guest_online():
+		return
 	if not running:
 		return
 		
 	# update both birds using virtual aciton pads
 	for b in birds:
-		if Input.is_action_just_pressed(b["action"]):
+		if _flap_just(b["action"]):
 			b["vy"] = FLAP_VEL
+			flap_sfx.pitch_scale = randf_range(0.96, 1.06)
+			flap_sfx.play()
 		b["vy"] += GRAVITY * delta
 		b["y"] += b["vy"] * delta 
 			
@@ -119,6 +129,37 @@ func _draw() -> void:
 	# Draw both birds
 	for b in birds:
 		draw_circle(Vector2(b["x"], b["y"]), BIRD_RADIUS, b["color"])
+
+func get_snapshot() -> Dictionary:
+	var bird_data: Array = []
+	for b: Dictionary in birds:
+		bird_data.append({"x": float(b["x"]), "y": float(b["y"]), "vy": float(b["vy"])})
+	var pipe_data: Array = []
+	for p: Dictionary in pipes:
+		pipe_data.append({"x": float(p["x"]), "gap_y": float(p["gap_y"]), "scored": bool(p["scored"])})
+	return {
+		"birds": bird_data,
+		"pipes": pipe_data,
+		"gates_cleared": gates_cleared,
+		"running": running,
+		"status": status_label.text if status_label else "",
+	}
+
+func apply_snapshot(s: Dictionary) -> void:
+	var bird_data: Array = s.get("birds", [])
+	for i: int in mini(birds.size(), bird_data.size()):
+		birds[i]["x"] = float(bird_data[i]["x"])
+		birds[i]["y"] = float(bird_data[i]["y"])
+		birds[i]["vy"] = float(bird_data[i]["vy"])
+	var new_pipes: Array[Dictionary] = []
+	for p: Dictionary in s.get("pipes", []):
+		new_pipes.append({"x": float(p["x"]), "gap_y": float(p["gap_y"]), "scored": bool(p["scored"])})
+	pipes = new_pipes
+	gates_cleared = int(s.get("gates_cleared", gates_cleared))
+	running = bool(s.get("running", running))
+	if status_label:
+		status_label.text = str(s.get("status", ""))
+	queue_redraw()
 	
 	
 	

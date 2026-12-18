@@ -14,6 +14,8 @@ func _ready() -> void:
 	active = true
 	
 func _process(delta: float) -> void:
+	if Net.is_guest_online():
+		return
 	if not active or not ball.running:
 		return
 	survival_timer -= delta
@@ -35,3 +37,30 @@ func _on_ball_game_over(_loser: int) -> void:
 		gameover.emit()
 	else:
 		ball.reset_ball()
+
+func get_snapshot() -> Dictionary:
+	return {
+		"active": active,
+		"survival_timer": survival_timer,
+		"status": status_label.text if status_label else "",
+		"ball_pos": [ball.position.x, ball.position.y],
+		"ball_vel": [ball.velocity.x, ball.velocity.y],
+		"ball_running": ball.running,
+		"ball_visible": ball.visible,
+		"paddle_bottom_x": $PaddleBottom.position.x,
+		"paddle_top_x": $PaddleTop.position.x,
+	}
+
+func apply_snapshot(s: Dictionary) -> void:
+	active = bool(s.get("active", false))
+	survival_timer = float(s.get("survival_timer", survival_timer))
+	if status_label:
+		status_label.text = str(s.get("status", ""))
+	var bp: Array = s.get("ball_pos", [ball.position.x, ball.position.y])
+	ball.position = Vector2(float(bp[0]), float(bp[1]))
+	var bv: Array = s.get("ball_vel", [ball.velocity.x, ball.velocity.y])
+	ball.velocity = Vector2(float(bv[0]), float(bv[1]))
+	ball.running = bool(s.get("ball_running", ball.running))
+	ball.visible = bool(s.get("ball_visible", ball.visible))
+	$PaddleBottom.position.x = float(s.get("paddle_bottom_x", $PaddleBottom.position.x))
+	$PaddleTop.position.x = float(s.get("paddle_top_x", $PaddleTop.position.x))

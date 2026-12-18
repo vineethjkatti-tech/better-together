@@ -2,6 +2,8 @@
 
 [ext_resource type="FontFile" uid="uid://bqyjuthcjo5j2" path="res://augiepixel.ttf" id="1_ieee6"]
 [ext_resource type="Script" uid="uid://c2bqg2gnue57h" path="res://scripts/sync_quiz.gd" id="1_trcmk"]
+[ext_resource type="AudioStream" uid="uid://3cjc24l1q6kw" path="res://audio/sfx/Correct_SFX.mp3" id="3_81a1e"]
+[ext_resource type="AudioStream" uid="uid://cyakbh1uscwm5" path="res://audio/sfx/Wrong_SFX.mp3" id="4_na85d"]
 
 [node name="SyncQuiz" type="Control" unique_id=308116178]
 layout_mode = 3
@@ -104,3 +106,9 @@ offset_bottom = 160.0
 theme_override_font_sizes/font_size = 13
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="CorrectSFX" type="AudioStreamPlayer" parent="." unique_id=1738836737]
+stream = ExtResource("3_81a1e")
+
+[node name="WrongSFX" type="AudioStreamPlayer" parent="." unique_id=339124034]
+stream = ExtResource("4_na85d")

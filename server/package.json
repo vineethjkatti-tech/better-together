@@ -1,0 +1,13 @@
+{
+  "name": "better-together-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dumb WebSocket relay: pairs two game clients by room code and forwards messages verbatim. No game logic lives here.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

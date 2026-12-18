@@ -19,6 +19,8 @@ signal gameover
 @onready var p_2_badge: ColorRect = $P2Badge
 @onready var p_2_status_label: Label = $P2Badge/P2StatusLabel
 @onready var feedback_label: Label = $FeedbackLabel
+@onready var correct_sfx: AudioStreamPlayer = $CorrectSFX
+@onready var wrong_sfx: AudioStreamPlayer = $WrongSFX
 
 var questions: Array[Dictionary] = [
 {
@@ -98,20 +100,32 @@ func _load_question(index: int) -> void:
 	feedback_label.modulate = color_idle
 	_refresh_player_ui()
 	
+func _action_pressed_raw(action: String) -> bool:
+	if Net.is_host_role() and action.begins_with("p2_"):
+		return Net.remote_pressed(action)
+	return Input.is_action_pressed(action)
+
+func _action_just_raw(action: String) -> bool:
+	if Net.is_host_role() and action.begins_with("p2_"):
+		return Net.remote_just(action)
+	return Input.is_action_just_pressed(action)
+
 func _arm_inputs() -> void:
 	input_blocked.clear()
 	for action: String in ["p1_left", "p1_right", "p2_left", "p2_right"]:
-		input_blocked[action] = Input.is_action_pressed(action)
+		input_blocked[action] = _action_pressed_raw(action)
 
 func _answer_pressed(action: String) -> bool:
 	if bool(input_blocked.get(action, false)):
-		if not Input.is_action_pressed(action):
+		if not _action_pressed_raw(action):
 			input_blocked[action] = false
 		else:
 			return false
-	return Input.is_action_just_pressed(action)
+	return _action_just_raw(action)
 
 func _process(delta: float) -> void:
+	if Net.is_guest_online():
+		return
 	if input_locked or round_finished:
 		return
 		
@@ -132,6 +146,8 @@ func _process(delta: float) -> void:
 		changed = true
 		
 	if changed:
+		if Net.debug:
+			print("[NET-DEBUG] quiz choices p1='", p1_choice, "' p2='", p2_choice, "'")
 		_refresh_player_ui()
 		if p1_choice != "" and p2_choice != "":
 			_resolve_round()
@@ -153,14 +169,17 @@ func _resolve_round() -> void:
 		Global.lives = max(0, Global.lives - 1)
 		feedback_label.modulate = color_lose
 		feedback_label.text = "not in sync! (-1 life)"
+		wrong_sfx.play()
 	elif p1_choice == correct:
 		Global.score += points_per_questions
 		feedback_label.modulate = color_win
 		feedback_label.text = "in sync! +%d pts" % points_per_questions
+		correct_sfx.play()
 	else:
 		Global.lives = max(0, Global.lives - 1)
 		feedback_label.modulate = color_lose
 		feedback_label.text = "synced, but wrong! (-1 life)"
+		wrong_sfx.play()
 	
 	header_label.text = "sync quiz %d/%d	|	score: %d	|	LIVES: %d" % [
 		current_index + 1,
@@ -179,6 +198,51 @@ func _resolve_round() -> void:
 		return
 		
 	_load_question(current_index + 1)
+
+func get_snapshot() -> Dictionary:
+	return {
+		"current_index": current_index,
+		"p1_choice": p1_choice,
+		"p2_choice": p2_choice,
+		"input_locked": input_locked,
+		"round_finished": round_finished,
+		"header": header_label.text,
+		"question": question_label.text,
+		"options": options_label.text,
+		"feedback": feedback_label.text,
+		"header_mod": header_label.modulate.to_html(),
+		"question_mod": question_label.modulate.to_html(),
+		"options_mod": options_label.modulate.to_html(),
+		"feedback_mod": feedback_label.modulate.to_html(),
+		"p1_badge_mod": p_1_badge.modulate.to_html(),
+		"p2_badge_mod": p_2_badge.modulate.to_html(),
+		"p1_status": p_1_status_label.text,
+		"p2_status": p_2_status_label.text,
+		"questions": questions.duplicate(true),
+	}
+
+func apply_snapshot(s: Dictionary) -> void:
+	if s.has("questions"):
+		questions.clear()
+		for q: Dictionary in s["questions"]:
+			questions.append(q)
+	current_index = int(s.get("current_index", current_index))
+	p1_choice = str(s.get("p1_choice", ""))
+	p2_choice = str(s.get("p2_choice", ""))
+	input_locked = bool(s.get("input_locked", input_locked))
+	round_finished = bool(s.get("round_finished", round_finished))
+	header_label.text = str(s.get("header", header_label.text))
+	question_label.text = str(s.get("question", question_label.text))
+	options_label.text = str(s.get("options", options_label.text))
+	feedback_label.text = str(s.get("feedback", feedback_label.text))
+	header_label.modulate = Color.html(str(s.get("header_mod", "ffffff")))
+	question_label.modulate = Color.html(str(s.get("question_mod", "ffffff")))
+	options_label.modulate = Color.html(str(s.get("options_mod", "ffffff")))
+	feedback_label.modulate = Color.html(str(s.get("feedback_mod", "ffffff")))
+	p_1_badge.modulate = Color.html(str(s.get("p1_badge_mod", "ffffff")))
+	p_2_badge.modulate = Color.html(str(s.get("p2_badge_mod", "ffffff")))
+	p_1_status_label.text = str(s.get("p1_status", p_1_status_label.text))
+	p_2_status_label.text = str(s.get("p2_status", p_2_status_label.text))
 	
 	
 	

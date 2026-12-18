@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c46bbw1cqwyu1"]
 
 [ext_resource type="Script" uid="uid://ds6u3rhdbv0pi" path="res://scripts/flappy_duo.gd" id="1_ydul2"]
+[ext_resource type="AudioStream" uid="uid://l7nfryoqkghb" path="res://audio/sfx/Wing_Flap.mp3" id="2_t7rfw"]
 
 [node name="FlappyDuo" type="Control" unique_id=792982495]
 layout_mode = 3
@@ -13,8 +14,9 @@ script = ExtResource("1_ydul2")
 
 [node name="StatusLabel" type="Label" parent="." unique_id=1836469119]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 370.0
 offset_bottom = 30.0
 horizontal_alignment = 1
+
+[node name="FlapSFX" type="AudioStreamPlayer" parent="." unique_id=1409813336]
+stream = ExtResource("2_t7rfw")

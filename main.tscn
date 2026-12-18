@@ -16,6 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://ofwb7n8wkec1" path="res://art/buttons/leftbuttonBoard.png" id="11_dg77c"]
 [ext_resource type="Texture2D" uid="uid://bsej3w80rvmmy" path="res://art/buttons/rightButtonBoard.png" id="12_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://cswoelki2f47g" path="res://art/buttons/button-Main-board.png" id="14_w48qg"]
+[ext_resource type="AudioStream" uid="uid://o475dvoi5wsd" path="res://audio/bgm/BGM.mp3" id="17_yaehf"]
+[ext_resource type="AudioStream" uid="uid://cggn1ysv2cysa" path="res://audio/sfx/Win_SFX.mp3" id="18_cegan"]
+[ext_resource type="AudioStream" uid="uid://cu2weketvh0em" path="res://audio/sfx/Lose_SFX.mp3" id="19_82xsv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
 size = Vector2(640, 20)
@@ -52,6 +55,45 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="EndPanel" type="VBoxContainer" parent="ScreenViewport" unique_id=210112700]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 36.0
+offset_right = -12.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="EndLabel" type="Label" parent="ScreenViewport/EndPanel" unique_id=18820544]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ButtonRow" type="VBoxContainer" parent="ScreenViewport/EndPanel" unique_id=1990062109]
+layout_mode = 2
+
+[node name="PlayAgainButton" type="Button" parent="ScreenViewport/EndPanel/ButtonRow" unique_id=341737844]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9882353, 0.9372549, 0.9372549, 1)
+theme_override_colors/font_focus_color = Color(0.80332464, 0.8033249, 0.80332553, 1)
+theme_override_colors/font_pressed_color = Color(0.30692267, 0.3069227, 0.3069227, 1)
+theme_override_font_sizes/font_size = 21
+text = "> play again?"
+flat = true
+
+[node name="QuitButton" type="Button" parent="ScreenViewport/EndPanel/ButtonRow" unique_id=1486324240]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9882353, 0.9372549, 0.9372549, 1)
+theme_override_colors/font_focus_color = Color(0.80332464, 0.8033249, 0.80332553, 1)
+theme_override_colors/font_pressed_color = Color(0.30692267, 0.3069227, 0.3069227, 1)
+theme_override_font_sizes/font_size = 21
+text = "> quit?"
+flat = true
 
 [node name="mouse1" parent="." unique_id=814408637 instance=ExtResource("1_ig7tw")]
 position = Vector2(100, 0)
@@ -113,3 +155,13 @@ texture = ExtResource("12_ycdy4")
 [node name="Board3" type="Sprite2D" parent="." unique_id=1213207993]
 position = Vector2(320, 325)
 texture = ExtResource("14_w48qg")
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1394701070]
+stream = ExtResource("17_yaehf")
+autoplay = true
+
+[node name="WinSFX" type="AudioStreamPlayer" parent="." unique_id=1512131794]
+stream = ExtResource("18_cegan")
+
+[node name="LoseSFX" type="AudioStreamPlayer" parent="." unique_id=1006010657]
+stream = ExtResource("19_82xsv")

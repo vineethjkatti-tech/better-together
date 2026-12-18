@@ -7,6 +7,8 @@ extends Area2D
 
 @onready var visual: Sprite2D = $ButtonSprite
 @onready var solid_body: StaticBody2D = $StaticBody2D
+@onready var click_sfx: AudioStreamPlayer = $Click_SFX
+
 
 var bodies_on_pad: int = 0
 var base_visual_y: float = 0.0
@@ -25,9 +27,12 @@ func _ready() -> void:
 	visual.texture = button_texture
 
 func _on_body_entered(body: Node2D) -> void:
+	if Net.is_online():
+		return
 	# only trigger if mouse steps
 	if body is CharacterBody2D:
 		bodies_on_pad += 1
+		click_sfx.play()
 		if bodies_on_pad == 1:
 			Input.action_press(action_name)
 			visual.position.y = base_visual_y + 6.0 # Sink down visually

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpoh1od3tso8p" path="res://scripts/pad.gd" id="1_utli6"]
 [ext_resource type="Texture2D" uid="uid://d0qfrthkexelw" path="res://art/buttons/buttonLeft.png" id="2_ljkbd"]
+[ext_resource type="AudioStream" uid="uid://dkycivt4lqf0f" path="res://audio/sfx/Button_Click.mp3" id="3_bqn2h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t6t0n"]
 size = Vector2(30, 20)
@@ -25,3 +26,6 @@ texture = ExtResource("2_ljkbd")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=760495113]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_utli6")
+
+[node name="Click_SFX" type="AudioStreamPlayer" parent="." unique_id=2005054400]
+stream = ExtResource("3_bqn2h")
