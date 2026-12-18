@@ -31,7 +31,7 @@ func _on_body_exited(body: Node2D) -> void:
 	if body is CharacterBody2D:
 		mice_on_plate = max(0, mice_on_plate - 1)
 		if not is_triggered:
-			var sink: float = 3.0 if mice_on_plate == 1 else 0.0
+			var sink: float = 3.0 if mice_on_plate == 1 else 6.0
 			visual.position.y = base_visual_y + sink
 			solid_body.position.y = base_body_y + sink
 		

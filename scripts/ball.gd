@@ -46,8 +46,8 @@ func _hit(p: Node2D, dir: int) -> void:
 	if abs(position.x - p.position.x) < half.x + radius \
 			and abs(position.y - p.position.y) < half.y + radius \
 			and sign(velocity.y) != dir:
-		velocity.y = dir * 140.0
-		velocity.x = clampf(velocity.x + (position.x - p.position.x) * 2.0, -60.0, 60.0)
+		velocity.y = dir * 90.0
+		velocity.x = clampf(velocity.x + (position.x - p.position.x) * 2.0, -45.0, 45.0)
 
 
 func _end(loser: int) -> void:
@@ -64,7 +64,7 @@ func _draw() -> void:
 func reset_ball() -> void:
 	position = area / 2
 	var dir := 1 if randf() > 0.5 else -1
-	velocity = Vector2(randf_range(-30, 30), 70 * dir)
+	velocity = Vector2(randf_range(-30, 30), 90 * dir)
 	running = true
 	visible = true
 	if label:
