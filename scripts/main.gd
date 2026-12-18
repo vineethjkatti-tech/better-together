@@ -4,7 +4,9 @@ extends Node2D
 @onready var pressure_plate: Area2D = $PressurePlate
 
 var minigame_queue: Array[PackedScene] = [
+	preload("res://scenes/minigames/sync_quiz.tscn"),
 	preload("res://scenes/minigames/doubles_pong.tscn"),
+	preload("res://scenes/minigames/flappy_duo.tscn"),
 ]
 
 var current_index: int = 0
