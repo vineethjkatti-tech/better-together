@@ -1,10 +1,13 @@
-﻿Better together
+﻿# mice to meet you!!
+ 
+<img width="2720" height="1530" alt="bg" src="https://github.com/user-attachments/assets/7e348289-38f9-4f1d-b73a-a2b3e17c3a1a" />
 
-In this game you will control 2 mice and the mice control another game inside it!
+
+**In this game you will control 2 mice and the mice control another game inside it!**
 
 2 players, 1 keyboard, 1 tiny radio. both mice have to work together to power the radio on and then beat all the mini games inside it. if you lose all your lives the radio powers down!!
 
-made in godot 4.8 by vivacious_eye, mouse animations by veltrix!!
+**made in godot 4.8 by vivacious_eye, mouse animations by veltrix!!**
 
 ## how to play
 
