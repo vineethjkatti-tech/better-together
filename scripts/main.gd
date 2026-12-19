@@ -4,6 +4,8 @@ const WOBBLE_SHADER: Shader = preload("res://scripts/wobble_button.gdshader")
 
 @onready var game_slot: Control = $ScreenViewport/GameSlot
 @onready var pressure_plate: Area2D = $PressurePlate
+@onready var mouse1: CharacterBody2D = $mouse1
+@onready var mouse2: CharacterBody2D = $mouse2
 @onready var win_sfx: AudioStreamPlayer = $WinSFX
 @onready var lose_sfx: AudioStreamPlayer = $LoseSFX
 @onready var end_panel: Control = $ScreenViewport/EndPanel
@@ -106,22 +108,41 @@ func _process(delta: float) -> void:
 		if _ready_timer <= 0.0:
 			_ready_timer = 1.0
 			Net.send_event("ready")
-	if Net.is_host_role() and active_game != null and active_game.has_method("get_snapshot"):
+	if Net.is_host_role() and Net.is_paired:
 		_snap_timer -= delta
 		if _snap_timer <= 0.0:
-			_snap_timer = 0.05
-			Net.send_snapshot({
+			_snap_timer = 1.0 / 60.0
+			var snap_payload: Dictionary = {
 				"index": current_index,
 				"score": Global.score,
 				"lives": Global.lives,
-				"snap": active_game.get_snapshot(),
-			})
+				"outer": _get_outer_state(),
+			}
+			if active_game != null and active_game.has_method("get_snapshot"):
+				snap_payload["snap"] = active_game.get_snapshot()
+			Net.send_snapshot(snap_payload)
 	elif Net.is_guest_online() and not Net.latest_snapshot.is_empty():
 		_apply_guest_snapshot(Net.latest_snapshot)
+
+func _get_outer_state() -> Dictionary:
+	# m2 is owned by the guest browser: do not overwrite it
+	return {
+		"m1": [mouse1.global_position.x, mouse1.global_position.y],
+	}
+
+func _apply_outer_state(o: Dictionary) -> void:
+	if o.has("m1"):
+		var m1: Array = o["m1"]
+		mouse1.global_position = Vector2(float(m1[0]), float(m1[1]))
+	if o.has("m2"):
+		var m2: Array = o["m2"]
+		mouse2.global_position = Vector2(float(m2[0]), float(m2[1]))
 
 func _apply_guest_snapshot(s: Dictionary) -> void:
 	Global.score = int(s.get("score", Global.score))
 	Global.lives = int(s.get("lives", Global.lives))
+	if s.has("outer"):
+		_apply_outer_state(s["outer"])
 	var idx: int = int(s.get("index", current_index))
 	if idx != current_index:
 		current_index = idx

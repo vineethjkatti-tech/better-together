@@ -14,6 +14,7 @@ const DEFAULT_SERVER_URL := "ws://127.0.0.1:8080"
 const BIT_P2_LEFT := 1
 const BIT_P2_RIGHT := 2
 const BIT_P2_ACTION := 4
+const BIT_P2_JUMP := 8
 
 var server_url: String = DEFAULT_SERVER_URL
 var mode: String = "" # "", "host", "guest"
@@ -153,14 +154,16 @@ func _process(delta: float) -> void:
 	if mode == "guest" and is_paired:
 		_input_timer -= delta
 		if _input_timer <= 0.0:
-			_input_timer = 1.0 / 30.0
+			_input_timer = 1.0 / 60.0
 			var bits: int = 0
-			if Input.is_action_pressed("p2_left"):
+			if Input.is_action_pressed("p2_left") or Input.is_action_pressed("p2_move_left"):
 				bits |= BIT_P2_LEFT
-			if Input.is_action_pressed("p2_right"):
+			if Input.is_action_pressed("p2_right") or Input.is_action_pressed("p2_move_right"):
 				bits |= BIT_P2_RIGHT
 			if Input.is_action_pressed("p2_action"):
 				bits |= BIT_P2_ACTION
+			if Input.is_action_pressed("p2_jump"):
+				bits |= BIT_P2_JUMP
 			send_packet({"t": "input", "bits": bits})
 
 
@@ -209,6 +212,8 @@ func _bit_for_action(action: String) -> int:
 			return BIT_P2_RIGHT
 		"p2_action":
 			return BIT_P2_ACTION
+		"p2_jump":
+			return BIT_P2_JUMP
 	return 0
 
 

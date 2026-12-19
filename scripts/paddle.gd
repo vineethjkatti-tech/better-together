@@ -12,7 +12,9 @@ func _process(delta: float) -> void:
 		return
 	var dir:=Input.get_axis(left_action,right_action)
 	if Net.is_host_role() and left_action == "p2_left":
-		dir = Net.remote_axis()
+		var remote_dir: float = Net.remote_axis()
+		if remote_dir != 0.0:
+			dir = remote_dir
 	position.x=clamp(position.x+dir*speed*delta,size.x/2,arena_width-size.x/2)
 	
 func _draw() -> void:

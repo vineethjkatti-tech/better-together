@@ -26,8 +26,17 @@ func _ready() -> void:
 	# setting dynamic button texture for ease
 	visual.texture = button_texture
 
+func _pad_disabled() -> bool:
+	# one control set per player: guest browser is P2, host browser is P1
+	var is_p2_pad: bool = action_name.begins_with("p2_")
+	if Net.is_guest_online() and not is_p2_pad:
+		return true
+	if Net.is_host_role() and is_p2_pad:
+		return true
+	return false
+
 func _on_body_entered(body: Node2D) -> void:
-	if Net.is_online():
+	if _pad_disabled():
 		return
 	# only trigger if mouse steps
 	if body is CharacterBody2D:

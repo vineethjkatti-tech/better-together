@@ -126,6 +126,6 @@ wss.on("connection", (ws) => {
   ws.on("error", () => handleClose(ws));
 });
 
-httpServer.listen(PORT, "0.0.0.0", () => {
+httpServer.listen(PORT, "::", () => {
   console.log(`[relay] listening on ws://0.0.0.0:${PORT}`);
 });

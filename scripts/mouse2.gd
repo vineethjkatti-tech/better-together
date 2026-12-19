@@ -23,13 +23,21 @@ func _physics_process(delta: float) -> void:
 		velocity.y += gravity * delta
 		
 	# jump only if jump key presed and on floor
-	if Input.is_action_pressed(jump_action) and is_on_floor() and not Net.is_online():
+	# guest browser is P2: it must not drive P1's mouse
+	var jump_pressed: bool = false
+	if not (Net.is_guest_online() and player_id == 1):
+		jump_pressed = Input.is_action_pressed(jump_action)
+	if Net.is_host_role() and player_id == 2:
+		jump_pressed = Net.remote_pressed(jump_action)
+	if jump_pressed and is_on_floor():
 		velocity.y = jump_velocity
 	
 	# horizontal movement
-	var direction: float = Input.get_axis(left_action, right_action)
-	if Net.is_online():
-		direction = 0.0
+	var direction: float = 0.0
+	if not (Net.is_guest_online() and player_id == 1):
+		direction = Input.get_axis(left_action, right_action)
+	if Net.is_host_role() and player_id == 2:
+		direction = Net.remote_axis()
 	if direction != 0.0:
 		velocity.x = direction * speed
 	else:

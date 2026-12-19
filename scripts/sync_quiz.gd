@@ -102,12 +102,12 @@ func _load_question(index: int) -> void:
 	
 func _action_pressed_raw(action: String) -> bool:
 	if Net.is_host_role() and action.begins_with("p2_"):
-		return Net.remote_pressed(action)
+		return Net.remote_pressed(action) or Input.is_action_pressed(action)
 	return Input.is_action_pressed(action)
 
 func _action_just_raw(action: String) -> bool:
 	if Net.is_host_role() and action.begins_with("p2_"):
-		return Net.remote_just(action)
+		return Net.remote_just(action) or Input.is_action_just_pressed(action)
 	return Input.is_action_just_pressed(action)
 
 func _arm_inputs() -> void:

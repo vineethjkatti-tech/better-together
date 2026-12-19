@@ -44,7 +44,7 @@ func _reset_round() -> void:
 	
 func _flap_just(action: String) -> bool:
 	if Net.is_host_role() and action == "p2_action":
-		return Net.remote_just(action)
+		return Net.remote_just(action) or Input.is_action_just_pressed(action)
 	return Input.is_action_just_pressed(action)
 
 func _process(delta: float) -> void:
