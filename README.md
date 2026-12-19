@@ -90,16 +90,14 @@ just play - no server needed. single player mode: pick Play in the main menu and
 
 ## online co-op
 
-theres also online play now (two player mode), over a websocket relay in `server/`. it works like this:
+theres also online play now (two player mode), over a cloudfare tunnel exposed to **nest!!**.
 
-- one player hosts from the main menu (`> Host Online`), it generates a random 4 character room code and shows you in the room
-- the other player types the room code and hits `> Join Online`
-- the HOST runs the actual game. the guest only sends its player 2 input (left / right / action, as a bitmask at 30hz) and renders snapshots the host sends back (about 20/s)
-- the relay itself is dumb on purpose - it just pairs 2 clients by room code and forwards messages verbatim. no game logic lives there
+### play link: https://fires-income-ids-handles.trycloudflare.com/?server=wss://fires-income-ids-handles.trycloudflare.com/ws
 
-when the pair connects the guest says ready, the host sends start, and mini game 1 loads on both sides. score/lives/mini game index all come from the host's snapshots, so the guest basically watches a synced copy and sends inputs.
-
-if your partner disconnects mid game you get `PARTNER DISCONNECTED! THEY LEFT THE MATCH` and the mini game stops.
+if you have another guy who wants to play with you (_which I highly doubt you will have_) 
+- then go to: **https://fires-income-ids-handles.trycloudflare.com/?server=wss://fires-income-ids-handles.trycloudflare.com/ws**
+- **host** the game first
+- and then give the **room number (4-characters)** to your friend and ask him to click **join online**
 
 ### running the relay locally
 
