@@ -1,6 +1,10 @@
-﻿# mice to meet you!!
+﻿Better together
 
-**mice to meet you** is a **psuedo 3D** - **2 - player** game where you and your buddy have can play games inside **this game** on a **funky radio!!**
+In this game you will control 2 mice and the mice control another game inside it!
+
+2 players, 1 keyboard, 1 tiny radio. both mice have to work together to power the radio on and then beat all the mini games inside it. if you lose all your lives the radio powers down!!
+
+made in godot 4.8 by vivacious_eye, mouse animations by veltrix!!
 
 ## how to play
 there is an **outer world** and an **inner world**, ie, the outer world is the **radio** on where you walk and jump around and where all the **contorls** are..
@@ -95,16 +99,70 @@ you can play **local multiplayer** on **itch** where no server is needed and bot
 
 ## online co-op
 
-![alt text](<Screenshot 2026-12-22 222643.png>)
+theres also online play now (two player mode), over a websocket relay in `server/`. it works like this:
 
-this game also has an **online two player** version here: **https://fires-income-ids-handles.trycloudflare.com/?server=wss://fires-income-ids-handles.trycloudflare.com/ws** 
+- one player hosts from the main menu (`> Host Online`), it generates a random 4 character room code and shows you in the room
+- the other player types the room code and hits `> Join Online`
+- the HOST runs the actual game. the guest only sends its player 2 input (left / right / action, as a bitmask at 30hz) and renders snapshots the host sends back (about 20/s)
+- the relay itself is dumb on purpose - it just pairs 2 clients by room code and forwards messages verbatim. no game logic lives there
 
-- the **host** click **_host game_** on the server 
-- host gets a random **4-character** room code
-- another player should click **join online** and input the **room code to begin**
-- when both players join the first **mini-game** - _sync-quiz_ starts!!
+when the pair connects the guest says ready, the host sends start, and mini game 1 loads on both sides. score/lives/mini game index all come from the host's snapshots, so the guest basically watches a synced copy and sends inputs.
 
-### this feature is still WORK IN PROGRESS so you may experience some bugs 
+if your partner disconnects mid game you get `PARTNER DISCONNECTED! THEY LEFT THE MATCH` and the mini game stops.
+
+### running the relay locally
+
+```bash
+cd server
+npm install
+node server.js          # listens on ws://0.0.0.0:8080
+```
+
+health check: `curl http://127.0.0.1:8080/health`
+
+then launch two copies of the game with different args, eg:
+
+```powershell
+godot --path . -- --net-host=ABCD --server=ws://127.0.0.1:8080
+godot --path . -- --net-guest=ABCD --server=ws://127.0.0.1:8080
+```
+
+full relay notes and the whole protocol live in [server/README.md](server/README.md).
+
+### launch args / web overrides
+
+from `scripts/net.gd`:
+
+- `--server=<url>` - relay url (default compiled in is `ws://127.0.0.1:8080`)
+- `--net-host=<ROOM>` - host a room
+- `--net-guest=<ROOM>` - join a room
+- `--net-debug` - noisy `[NET-DEBUG]` prints for pairing/input/snapshots
+- on web builds `?server=wss://...` in the page url also overrides the relay url (thats how the itch embed + tunnel thing works)
+
+room codes are 3-8 characters, host/guest/join stuff is in the main menu. menu room box caps at 6 chars and join needs 3+.
+
+### relay protocol lol
+
+super simple, all JSON:
+
+- client -> relay first message: `{"t":"join","room":"ABCD","role":"host"|"guest"}`
+- relay -> both once paired: `{"t":"paired"}`
+- forwarded verbatim to the other client: `{"t":"input"|"snap"|"event", ...}`
+- relay -> survivor on disconnect: `{"t":"peer_gone"}`
+- bad joins get `{"t":"error", ...}` and a 1008 close
+
+relay limits: 64 KB max per message, 2000 messages/sec rate limit (real traffic is like 50 msg/s per client, that limit is only there to stop floods).
+
+## running the game itself
+
+- engine: Godot 4.8, GL Compatibility renderer (also used on mobile/web)
+- open `project.godot` in Godot 4.8 and hit play, or run the main scene
+- window is 640x360, stretch mode `canvas_items`, aspect `expand`
+- autoloads: `Global` (`scripts/global.gd`, just score + lives + reset) and `Net` (`scripts/net.gd`, all the online stuff)
+
+main menu = Play (local), Quit, Host Online, room code box + Join Online. buttons wobble + squash on hover/click, thats the `scripts/wobble_button.gdshader` shader doing its thing.
+
+end screens are the same online too - host sends the end message, guest hitting play again asks the host to restart, host sends restart and everyone goes back to mini game 1.
 
 ## project structure
 
@@ -147,4 +205,5 @@ playable end to end local co-op, online co-op works but still has some **bugs**.
 
 ### HEAVILY debugged but never fully!!
 
-### About 10 - 20 AI was used to debug and to playtest the game on server..
+### About 10 - 20 AI was used to debug and to build the online multiplayer (_not recorded_)
+### The game is still work in progress, especially the online multiplayer so you may experience some bugs!
