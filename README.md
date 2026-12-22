@@ -1,5 +1,7 @@
 ﻿# mice to meet you!!
 
+ <img width="2720" height="1530" alt="bg" src="https://github.com/user-attachments/assets/9529c9a7-2550-4c93-9d80-f99269a5fdd2" />
+
 **mice to meet you** is a **psuedo 3D** - **2 - player** game where you and your buddy have can play games inside **this game** on a **funky radio!!**
 
 ## how to play
