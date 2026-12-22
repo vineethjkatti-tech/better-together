@@ -143,7 +143,7 @@ better-together/
 
 ## status
 
-playable end to end local co-op, online co-op works but still has some **bugs**. still a small jam-style project so **expect jank_**, 
+playable end to end local co-op, online co-op works but still has some **bugs**. still a small jam-style project so **expect jank**
 
 ### HEAVILY debugged but never fully!!
 
