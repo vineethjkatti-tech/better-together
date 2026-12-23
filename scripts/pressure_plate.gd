@@ -2,6 +2,8 @@ extends Area2D
 
 signal activated
 
+@export var press_brightness: Color = Color(1.35, 1.35, 1.35, 1.0)
+
 @onready var visual: Sprite2D = $ColorRect
 @onready var solid_body: StaticBody2D = $StaticBody2D
 
@@ -15,6 +17,7 @@ func _ready() -> void:
 	base_body_y = solid_body.position.y
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+
 	
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
@@ -34,5 +37,6 @@ func _on_body_exited(body: Node2D) -> void:
 			var sink: float = 3.0 if mice_on_plate == 1 else 6.0
 			visual.position.y = base_visual_y + sink
 			solid_body.position.y = base_body_y + sink
+
 		
 			

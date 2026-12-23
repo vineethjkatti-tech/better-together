@@ -36,9 +36,21 @@ var questions: Array[Dictionary] = [
 	"correct": "a"
 },
 {
-	"q": "best co-op move ona hard gate",
+	"q": "best co-op move on a hard gate",
 	"a": "panic & jump off",
 	"b": "sync up & hold",
+	"correct": "b"	
+},
+{
+	"q": "the more the merry??",
+	"a": "christmas!!",
+	"b": "the merrier!",
+	"correct": "a"
+},
+{
+	"q": "where does santa live??",
+	"a": "finland?",
+	"b": "hacklcubbbbbb",
 	"correct": "b"
 },
 ]

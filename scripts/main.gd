@@ -12,6 +12,7 @@ const WOBBLE_SHADER: Shader = preload("res://scripts/wobble_button.gdshader")
 @onready var end_label: Label = $ScreenViewport/EndPanel/EndLabel
 @onready var play_again_button: Button = $ScreenViewport/EndPanel/ButtonRow/PlayAgainButton
 @onready var quit_button: Button = $ScreenViewport/EndPanel/ButtonRow/QuitButton
+@onready var pause_menu: Control = $ScreenViewport/PauseMenu
 
 var minigame_queue: Array[PackedScene] = [
 	preload("res://scenes/minigames/sync_quiz.tscn"),
@@ -259,3 +260,5 @@ func _tween_wobble(m: ShaderMaterial, target: float) -> void:
 	var start_value: float = float(current) if current != null else 1.2
 	var tw := create_tween()
 	tw.tween_method(func(v: float) -> void: m.set_shader_parameter("wobble_strength", v), start_value, target, 0.15)
+	
+			

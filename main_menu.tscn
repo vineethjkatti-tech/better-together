@@ -52,6 +52,9 @@ layout_mode = 2
 [node name="PlayButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2102282716]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7099401, 0.8325546, 0.98754555, 1)
+theme_override_colors/font_focus_color = Color(0.14435562, 0.44913483, 0.8001835, 1)
+theme_override_colors/font_pressed_color = Color(0.16843367, 0.4781114, 0.8416852, 1)
+theme_override_colors/font_hover_color = Color(0.06624851, 0.2947509, 0.55060875, 1)
 theme_override_fonts/font = ExtResource("2_fu7sn")
 theme_override_font_sizes/font_size = 86
 text = "> Play"
@@ -60,6 +63,9 @@ flat = true
 [node name="QuitButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=737944775]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7099401, 0.8325546, 0.98754555, 1)
+theme_override_colors/font_focus_color = Color(0.14435562, 0.44913483, 0.8001835, 1)
+theme_override_colors/font_pressed_color = Color(0.16843367, 0.4781114, 0.8416852, 1)
+theme_override_colors/font_hover_color = Color(0.06624851, 0.2947509, 0.55060875, 1)
 theme_override_fonts/font = ExtResource("2_fu7sn")
 theme_override_font_sizes/font_size = 86
 text = "> Quit

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://blhmr3aoa28mv" path="res://art/bg/radio.png" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://6wpq3bswdu21" path="res://scenes/outer/mouse.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://bgkkopaysqbo7" path="res://scenes/outer/pad.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://dwshnejfip6ag" path="res://pause_menu.gd" id="3_82xsv"]
 [ext_resource type="Script" uid="uid://0gxfc2qnlcgo" path="res://scripts/mouse2.gd" id="4_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://by02hldewq8pb" path="res://scenes/outer/mouse2.tscn" id="4_vivmo"]
 [ext_resource type="Texture2D" uid="uid://ckounmpeq3s77" path="res://art/buttons/buttonRight.png" id="5_4c57u"]
@@ -19,6 +20,8 @@
 [ext_resource type="AudioStream" uid="uid://o475dvoi5wsd" path="res://audio/bgm/BGM.mp3" id="17_yaehf"]
 [ext_resource type="AudioStream" uid="uid://cggn1ysv2cysa" path="res://audio/sfx/Win_SFX.mp3" id="18_cegan"]
 [ext_resource type="AudioStream" uid="uid://cu2weketvh0em" path="res://audio/sfx/Lose_SFX.mp3" id="19_82xsv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_82xsv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
 size = Vector2(640, 20)
@@ -93,6 +96,63 @@ theme_override_colors/font_focus_color = Color(0.80332464, 0.8033249, 0.80332553
 theme_override_colors/font_pressed_color = Color(0.30692267, 0.3069227, 0.3069227, 1)
 theme_override_font_sizes/font_size = 21
 text = "> quit?"
+flat = true
+
+[node name="PauseMenu" type="Control" parent="ScreenViewport" unique_id=467080375]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_82xsv")
+
+[node name="Dimmer" type="ColorRect" parent="ScreenViewport/PauseMenu" unique_id=1602320614]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6039216)
+
+[node name="CenterContainer" type="CenterContainer" parent="ScreenViewport/PauseMenu" unique_id=1393748327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ScreenViewport/PauseMenu/CenterContainer" unique_id=248663806]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_82xsv")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScreenViewport/PauseMenu/CenterContainer/PanelContainer" unique_id=1151340829]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScreenViewport/PauseMenu/CenterContainer/PanelContainer/MarginContainer" unique_id=1475441661]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ResumeButton" type="Button" parent="ScreenViewport/PauseMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2014512792]
+layout_mode = 2
+theme_override_font_sizes/font_size = 37
+text = "> resume"
+flat = true
+
+[node name="RestartButton" type="Button" parent="ScreenViewport/PauseMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1987511905]
+layout_mode = 2
+theme_override_font_sizes/font_size = 37
+text = "> restart?"
+flat = true
+
+[node name="MainMenuButton" type="Button" parent="ScreenViewport/PauseMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=429217910]
+layout_mode = 2
+theme_override_font_sizes/font_size = 37
+text = "> main menu??"
 flat = true
 
 [node name="mouse1" parent="." unique_id=814408637 instance=ExtResource("1_ig7tw")]
