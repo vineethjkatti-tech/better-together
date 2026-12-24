@@ -13,6 +13,8 @@ const WOBBLE_SHADER: Shader = preload("res://scripts/wobble_button.gdshader")
 @onready var play_again_button: Button = $ScreenViewport/EndPanel/ButtonRow/PlayAgainButton
 @onready var quit_button: Button = $ScreenViewport/EndPanel/ButtonRow/QuitButton
 @onready var pause_menu: Control = $ScreenViewport/PauseMenu
+@onready var damage_flash: ColorRect = $ScreenViewport/DamageFlash
+@onready var screen_viewport: Control = $ScreenViewport
 
 var minigame_queue: Array[PackedScene] = [
 	preload("res://scenes/minigames/sync_quiz.tscn"),
@@ -28,8 +30,13 @@ var _guest_snap_logged: bool = false
 var _ready_timer: float = 0.0
 var _host_started: bool = false
 var _guest_started: bool = false
+var base_screen_pos: Vector2
+var shake_tween: Tween
 
 func _ready() -> void:
+	base_screen_pos = screen_viewport.position
+	Global.life_lost.connect(_on_life_lost)
+	
 	Global.reset_run()
 	show_status("BOTH MICE ON CENTER PLATE\nTO POWER ON RADIO!")
 	pressure_plate.activated.connect(_on_radio_powered_on)
@@ -261,4 +268,21 @@ func _tween_wobble(m: ShaderMaterial, target: float) -> void:
 	var tw := create_tween()
 	tw.tween_method(func(v: float) -> void: m.set_shader_parameter("wobble_strength", v), start_value, target, 0.15)
 	
-			
+func _on_life_lost() -> void:
+	# brief red flash
+	damage_flash.color.a = 0.45
+	var flash_tw := create_tween()
+	flash_tw.tween_property(damage_flash, "color:a", 0.0, 0.25)
+	
+	# quick screen shake
+	if shake_tween and shake_tween.is_valid():
+		shake_tween.kill()
+	shake_tween = create_tween()
+	for i in range(4):
+		var offset := Vector2(randf_range(-4.0, 4.0), randf_range(-3.0, 3.0))
+		shake_tween.tween_property(screen_viewport, "position", base_screen_pos + offset, 0.03)
+	shake_tween.tween_property(screen_viewport, "position", base_screen_pos, 0.04)
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		Global.lose_life()

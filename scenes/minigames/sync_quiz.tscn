@@ -109,6 +109,8 @@ vertical_alignment = 1
 
 [node name="CorrectSFX" type="AudioStreamPlayer" parent="." unique_id=1738836737]
 stream = ExtResource("3_81a1e")
+bus = &"SFX"
 
 [node name="WrongSFX" type="AudioStreamPlayer" parent="." unique_id=339124034]
 stream = ExtResource("4_na85d")
+bus = &"SFX"

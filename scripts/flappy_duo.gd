@@ -109,7 +109,7 @@ func _process(delta: float) -> void:
 
 func _on_crash() -> void:
 	running = false
-	Global.lives -= 1
+	Global.lose_life()
 	status_label.text = "CRASH! LIVES: %d" % Global.lives
 	await get_tree().create_timer(1.2).timeout
 	if Global.lives <= 0:

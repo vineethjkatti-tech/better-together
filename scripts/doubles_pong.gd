@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 		completed.emit()
 		
 func _on_ball_game_over(_loser: int) -> void:
-	Global.lives -= 1
+	Global.lose_life()
 	await get_tree().create_timer(1.2).timeout
 	if Global.lives <= 0:
 		gameover.emit()

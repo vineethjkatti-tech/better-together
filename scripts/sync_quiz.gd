@@ -42,9 +42,9 @@ var questions: Array[Dictionary] = [
 	"correct": "b"	
 },
 {
-	"q": "the more the merry??",
-	"a": "christmas!!",
-	"b": "the merrier!",
+	"q": "the more the??",
+	"a": "merry christmas!!",
+	"b": "merrier!",
 	"correct": "a"
 },
 {
@@ -178,7 +178,7 @@ func _resolve_round() -> void:
 	var correct: String = str(questions[current_index].get("correct", "a")).to_lower()
 	
 	if p1_choice != p2_choice:
-		Global.lives = max(0, Global.lives - 1)
+		Global.lose_life()
 		feedback_label.modulate = color_lose
 		feedback_label.text = "not in sync! (-1 life)"
 		wrong_sfx.play()
@@ -188,7 +188,7 @@ func _resolve_round() -> void:
 		feedback_label.text = "in sync! +%d pts" % points_per_questions
 		correct_sfx.play()
 	else:
-		Global.lives = max(0, Global.lives - 1)
+		Global.lose_life()
 		feedback_label.modulate = color_lose
 		feedback_label.text = "synced, but wrong! (-1 life)"
 		wrong_sfx.play()

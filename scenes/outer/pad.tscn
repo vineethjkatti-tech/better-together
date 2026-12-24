@@ -29,3 +29,4 @@ shape = SubResource("RectangleShape2D_utli6")
 
 [node name="Click_SFX" type="AudioStreamPlayer" parent="." unique_id=2005054400]
 stream = ExtResource("3_bqn2h")
+bus = &"SFX"
