@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bgkkopaysqbo7" path="res://scenes/outer/pad.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://dwshnejfip6ag" path="res://pause_menu.gd" id="3_82xsv"]
 [ext_resource type="Script" uid="uid://0gxfc2qnlcgo" path="res://scripts/mouse2.gd" id="4_2cqfq"]
+[ext_resource type="Shader" uid="uid://qnec7iboavjk" path="res://static_wipe.gdshader" id="4_getpj"]
 [ext_resource type="PackedScene" uid="uid://by02hldewq8pb" path="res://scenes/outer/mouse2.tscn" id="4_vivmo"]
 [ext_resource type="Texture2D" uid="uid://ckounmpeq3s77" path="res://art/buttons/buttonRight.png" id="5_4c57u"]
 [ext_resource type="Texture2D" uid="uid://dp55ntcjonfch" path="res://art/buttons/buttonRight-B.png" id="5_7mycd"]
@@ -22,6 +23,11 @@
 [ext_resource type="AudioStream" uid="uid://cu2weketvh0em" path="res://audio/sfx/Lose_SFX.mp3" id="19_82xsv"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_82xsv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_82xsv"]
+shader = ExtResource("4_getpj")
+shader_parameter/intensity = 0.0
+shader_parameter/line_density = 90.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
 size = Vector2(640, 20)
@@ -206,23 +212,57 @@ layout_mode = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer" unique_id=556080905]
 layout_mode = 2
 
-[node name="MuteToggle" type="CheckButton" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=113846941]
-layout_mode = 2
-
-[node name="MusicSlider" type="HSlider" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=819077870]
-layout_mode = 2
-max_value = 1.0
-step = 0.05
-value = 1.0
-
-[node name="SFXSlider" type="HSlider" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1966528886]
-layout_mode = 2
-max_value = 1.0
-step = 0.05
-value = 1.0
-
 [node name="CloseButton" type="Button" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1059334847]
 layout_mode = 2
+
+[node name="ToggleCont" type="HBoxContainer" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1324216720]
+layout_mode = 2
+theme_override_constants/separation = -1
+
+[node name="ToggleLabel" type="Label" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ToggleCont" unique_id=136781093]
+layout_mode = 2
+text = "mute"
+
+[node name="MuteToggle" type="CheckButton" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ToggleCont" unique_id=113846941]
+layout_mode = 2
+
+[node name="MusicCont" type="HBoxContainer" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2141197077]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="MusicLabel" type="Label" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/MusicCont" unique_id=488510065]
+layout_mode = 2
+text = "music"
+
+[node name="MusicSlider" type="HSlider" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/MusicCont" unique_id=819077870]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SFXCont" type="HBoxContainer" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=703705213]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="SFXLabel" type="Label" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SFXCont" unique_id=1852613820]
+layout_mode = 2
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="ScreenViewport/PauseMenu/SettingsPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SFXCont" unique_id=1966528886]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="TransitionOverlay" type="ColorRect" parent="ScreenViewport" unique_id=659586956]
+material = SubResource("ShaderMaterial_82xsv")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="mouse1" parent="." unique_id=814408637 instance=ExtResource("1_ig7tw")]
 position = Vector2(100, 0)

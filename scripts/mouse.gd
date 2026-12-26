@@ -9,7 +9,17 @@ const JUMP_VELOCITY = -400.0
 @export var jump_velocity: float = -340.0
 @export var speed: float = 180.0
 
+# dash
+@export var dash_speed: float = 440.0
+@export var dash_duration: float = 0.14
+@export var dash_cooldown: float = 0.65
+
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+var cooldown_timer: float = 0.0
+var dash_timer: float = 0.0
+var dash_dir: float = 0.0
+var facing_dir: float =  1.0 # remembers last direction faces
 
 func _physics_process(delta: float) -> void:
 	# exact input action names for this mouse
@@ -17,32 +27,41 @@ func _physics_process(delta: float) -> void:
 	var left_action: String = prefix + "move_left"
 	var right_action: String = prefix + "move_right"
 	var jump_action: String = prefix + "jump"
+	var dash_action: String = prefix + "dash"
 	
-	# apply grav trap (niche reference)
-	if not is_on_floor():
-		velocity.y += gravity * delta
+	# update timers
+	if cooldown_timer > 0.0:
+		cooldown_timer -= delta
+	if dash_timer > 0.0:
+		dash_timer -= delta
 		
-	# jump only if jump key presed and on floor
-	# guest browser is P2: it must not drive P1's mouse
-	var jump_pressed: bool = false
-	if not (Net.is_guest_online() and player_id == 1):
-		jump_pressed = Input.is_action_pressed(jump_action)
-	if Net.is_host_role() and player_id == 2:
-		jump_pressed = Net.remote_pressed(jump_action)
-	if jump_pressed and is_on_floor():
-		velocity.y = jump_velocity
-	
-	# horizontal movement
-	var direction: float = 0.0
-	if not (Net.is_guest_online() and player_id == 1):
-		direction = Input.get_axis(left_action, right_action)
-	if Net.is_host_role() and player_id == 2:
-		direction = Net.remote_axis()
+	# horizontal input
+	var direction: float = Input.get_axis(left_action, right_action)
 	if direction != 0.0:
-		velocity.x = direction * speed
-	else:
-		velocity.x = move_toward(velocity.x, 0.0, speed)
+		facing_dir = sign(direction)
 		
+	if Input.is_action_just_pressed(dash_action) and cooldown_timer <= 0.0:
+		dash_dir = facing_dir
+		dash_timer = dash_duration
+		cooldown_timer = dash_cooldown
+		velocity.y = 0.0 # keeps dashing locked to horizontal
+		_play_dash_flash()
+		
+		# movement dash and normal movement
+	if dash_timer > 0.0:
+		velocity.x = dash_dir * dash_speed
+	else:
+			# apply grav trap (niche reference)
+			if not is_on_floor():
+				velocity.y += gravity * delta
+	
+			if Input.is_action_just_pressed(jump_action) and is_on_floor():
+				velocity.y = jump_velocity
+				
+			if direction != 0.0:
+				velocity.x = direction * speed
+			else:
+				velocity.x = move_toward(velocity.x, 0.0, speed)
 	move_and_slide()
 	
 	if not is_on_floor():
@@ -57,6 +76,11 @@ func _physics_process(delta: float) -> void:
 
 	if direction != 0.0:
 		sprite.flip_h = direction > 0
+		
+func _play_dash_flash() -> void:
+	var tw := create_tween()
+	modulate = Color(1.5, 1.5,1.5, 1.0)
+	tw.tween_property(self, "modulate", Color.WHITE, dash_duration)
 	
 	
 	

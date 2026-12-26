@@ -15,7 +15,9 @@ const WOBBLE_SHADER: Shader = preload("res://scripts/wobble_button.gdshader")
 @onready var pause_menu: Control = $ScreenViewport/PauseMenu
 @onready var damage_flash: ColorRect = $ScreenViewport/DamageFlash
 @onready var screen_viewport: Control = $ScreenViewport
+@onready var transition_overlay: ColorRect = $ScreenViewport/TransitionOverlay
 
+var _transitioning: bool = false
 var minigame_queue: Array[PackedScene] = [
 	preload("res://scenes/minigames/sync_quiz.tscn"),
 	preload("res://scenes/minigames/doubles_pong.tscn"),
@@ -165,18 +167,20 @@ func _apply_guest_snapshot(s: Dictionary) -> void:
 
 func _on_radio_powered_on() -> void:
 	clear_status()
-	load_minigame(current_index)
+	_play_static_transition(func() -> void: load_minigame(current_index))
 
 func load_minigame(index: int) -> void:
 	if active_game != null:
 		active_game.hide()
 		active_game.queue_free()
 		active_game = null
-
+	
 	if index >= minigame_queue.size():
 		if win_sfx:
 			win_sfx.play()
-		_show_end_screen("YOU WIN!\nSCORE: " + str(Global.score))
+		var is_new_best := Global.check_and_save_high_score()
+		var best_line := "NEW BEST: " + str(Global.high_score) if is_new_best else "BEST: " + str(Global.high_score)
+		_show_end_screen("YOU WIN!\nSCORE: %d\n%s" % [Global.score, best_line])
 		return
 
 	active_game = minigame_queue[index].instantiate()
@@ -189,7 +193,7 @@ func _on_minigame_completed() -> void:
 	if end_panel.visible:
 		return
 	current_index += 1
-	load_minigame(current_index)
+	_play_static_transition(func() -> void: load_minigame(current_index))
 
 func _on_minigame_gameover() -> void:
 	if end_panel.visible:
@@ -200,6 +204,8 @@ func _on_minigame_gameover() -> void:
 		active_game = null
 	if lose_sfx:
 		lose_sfx.play()
+	var _is_new_best := Global.check_and_save_high_score()
+	var best_line := "NEW BEST: " + str(Global.high_score) if _is_new_best else "BEST: " + str(Global.high_score)
 	_show_end_screen("RADIO POWERED DOWN!\nSCORE: " + str(Global.score))
 
 func show_status(text: String) -> void:
@@ -283,6 +289,25 @@ func _on_life_lost() -> void:
 		shake_tween.tween_property(screen_viewport, "position", base_screen_pos + offset, 0.03)
 	shake_tween.tween_property(screen_viewport, "position", base_screen_pos, 0.04)
 	
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
-		Global.lose_life()
+func _play_static_transition(on_midpoint: Callable) -> void:
+	if _transitioning or transition_overlay == null:
+		on_midpoint.call()
+		return
+
+	_transitioning = true
+	var mat := transition_overlay.material as ShaderMaterial
+	var tw := create_tween()
+
+	# Fade static IN (0.0 -> 1.0) over 0.22 seconds
+	tw.tween_method(
+		func(v: float) -> void: mat.set_shader_parameter("intensity", v),
+		0.0, 1.0, 0.22
+	)
+	# Swap the mini-games while the screen is completely covered in static
+	tw.tween_callback(on_midpoint)
+	# Fade static OUT (1.0 -> 0.0) over 0.28 seconds
+	tw.tween_method(
+		func(v: float) -> void: mat.set_shader_parameter("intensity", v),
+		1.0, 0.0, 0.28
+	)
+	tw.tween_callback(func() -> void: _transitioning = false)
